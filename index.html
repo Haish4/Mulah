@@ -3,20 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
   </head>
   <body>
-    <table id="table1">
-      <tr id="header">
-        <th></th>
-        <th></th>
-      </tr>
-    </table>
+    <div class="container">
+      <table id="table1">
+        <tr id="header">
+          <th></th>
+          <th></th>
+        </tr>
+      </table>
 
-    <table id="table2">
-      <th>Category</th>
-      <th>Value</th>
-    </table>
+      <table id="table2">
+        <tr>
+          <th>Category</th>
+          <th>Value</th>
+        </tr>
+      </table>
+    </div>
   </body>
 
   <script>
@@ -54,36 +59,35 @@
         });
     }
 
-    
-// A5 + A20
-// A15 / A7
-// A13 * A12
+    // A5 + A20
+    // A15 / A7
+    // A13 * A12
 
-function getIndexValue(index) {
-    return parseInt(table.find(row => row[0] === index)[1])
-}
+    function getIndexValue(index) {
+      return parseInt(table.find((row) => row[0] === index)[1]);
+    }
 
     (async () => {
       await fetchData();
       console.log(table);
       const Alpha = getIndexValue("A5") + getIndexValue("A20");
       const Beta = getIndexValue("A15") / getIndexValue("A7");
-      const Charlie =getIndexValue("A13") * getIndexValue("A12");
-    //   console.log(Alpha, Beta, Charlie);
-        const newRows = [
-            ["Alpha", Alpha],
-            ["Beta", Beta],
-            ["Charlie", Charlie],
-        ];
-        newRows.forEach(rowData => {
-            const row = document.createElement("tr");
-            rowData.forEach(cellData => {
-            const cell = document.createElement("td");
-            cell.innerText = cellData;
-            row.appendChild(cell);
-            });
-            document.getElementById("table2").appendChild(row);
+      const Charlie = getIndexValue("A13") * getIndexValue("A12");
+      //   console.log(Alpha, Beta, Charlie);
+      const newRows = [
+        ["Alpha", Alpha],
+        ["Beta", Beta],
+        ["Charlie", Charlie],
+      ];
+      newRows.forEach((rowData) => {
+        const row = document.createElement("tr");
+        rowData.forEach((cellData) => {
+          const cell = document.createElement("td");
+          cell.innerText = cellData;
+          row.appendChild(cell);
         });
+        document.getElementById("table2").appendChild(row);
+      });
     })();
   </script>
 </html>
