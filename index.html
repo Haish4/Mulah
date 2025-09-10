@@ -1,9 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+  </head>
+  <body>
+    <table id="table1">
+      <tr id="header">
+        <th></th>
+        <th></th>
+      </tr>
+    </table>
+
+    <table id="table2">
+      <th>Category</th>
+      <th>Value</th>
+    </table>
+  </body>
+
+  <script>
+    let table;
+    async function fetchData() {
+      await fetch("Table_Input.csv")
+        .then((response) => response.text())
+        .then((csvText) => {
+          Papa.parse(csvText, {
+            header: false,
+            complete: function (results) {
+              // console.log(results.data);
+              // console.log(results);
+              table = results.data;
+              // console.log(table);
+              for (let i = 1; i < table.length; i++) {
+                const row = document.createElement("tr");
+                const cell1 = document.createElement("td");
+                const cell2 = document.createElement("td");
+                //   console.log(results.data[i]);
+                //   console.log(table[i]["Index #"]);
+                cell1.innerText = table[i][0];
+                cell2.innerText = table[i][1];
+                row.appendChild(cell1);
+                row.appendChild(cell2);
+                document.getElementById("header").children[0].innerText =
+                  table[0][0].replace("#", "");
+                document.getElementById("header").children[1].innerText =
+                  table[0][1];
+                document.querySelector("table").appendChild(row);
+              }
+              table = results.data;
+            },
+          });
+        });
+    }
+
     
-</head>
-<body>
-    
+// A5 + A20
+// A15 / A7
+// A13 * A12
+
+function getIndexValue(index) {
+    return parseInt(table.find(row => row[0] === index)[1])
+}
+
+    (async () => {
+      await fetchData();
+      console.log(table);
+      const Alpha = getIndexValue("A5") + getIndexValue("A20");
+      const Beta = getIndexValue("A15") / getIndexValue("A7");
+      const Charlie =getIndexValue("A13") * getIndexValue("A12");
+    //   console.log(Alpha, Beta, Charlie);
+        const newRows = [
+            ["Alpha", Alpha],
+            ["Beta", Beta],
+            ["Charlie", Charlie],
+        ];
+        newRows.forEach(rowData => {
+            const row = document.createElement("tr");
+            rowData.forEach(cellData => {
+            const cell = document.createElement("td");
+            cell.innerText = cellData;
+            row.appendChild(cell);
+            });
+            document.getElementById("table2").appendChild(row);
+        });
+    })();
+  </script>
+</html>
